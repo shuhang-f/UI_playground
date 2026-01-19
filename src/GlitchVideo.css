@@ -1,0 +1,536 @@
+.glitch-video-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Square 1 - Outer Frame */
+.square-1 {
+  position: absolute;
+  width: 90vw;
+  height: 90vh;
+  max-width: 1200px;
+  max-height: 800px;
+  background: linear-gradient(135deg, #1a0033 0%, #0d0019 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0, 255, 150, 0.3);
+  box-shadow: 
+    0 0 40px rgba(0, 255, 150, 0.2),
+    inset 0 0 40px rgba(0, 255, 150, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.ready-text-outer {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 700;
+  color: #ffd141;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-shadow: 
+    0 0 20px #ffd141,
+    0 0 40px #ffd141,
+    0 0 60px #ffd141,
+    2px 2px 0px #ff00ff,
+    -2px -2px 0px #00ffff;
+  animation: pulse-glow 3s ease-in-out infinite;
+  z-index: 1;
+  position: relative;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.9;
+    text-shadow: 
+      0 0 20px #ffd141,
+      0 0 40px #ffd141,
+      0 0 60px #ffd141,
+      2px 2px 0px #ff00ff,
+      -2px -2px 0px #00ffff;
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 
+      0 0 30px #ffd141,
+      0 0 60px #ffd141,
+      0 0 90px #ffd141,
+      3px 3px 0px #ff00ff,
+      -3px -3px 0px #00ffff;
+  }
+}
+
+/* Square 2 - Inner Frame */
+.square-2 {
+  position: absolute;
+  width: 60vw;
+  height: 60vh;
+  max-width: 800px;
+  max-height: 500px;
+  background-color: #000000;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 0 20px rgba(0, 0, 0, 0.8),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.stock-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.main-text {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-align: center;
+  padding: 20px;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(255, 255, 255, 0.5);
+  transition: all 0.1s ease;
+  position: relative;
+  z-index: 3;
+}
+
+.ready-text-inner {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #ffd141;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-top: 30px;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 10px #ffd141;
+  position: relative;
+  z-index: 3;
+}
+
+/* Glitch Effects */
+.glitch-active {
+  animation: glitch 0.3s infinite;
+  position: relative;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+    text-shadow: 
+      2px 2px 0px #ff00ff,
+      -2px -2px 0px #00ffff,
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+    text-shadow: 
+      4px 2px 0px #ff00ff,
+      -4px -2px 0px #00ffff,
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+    text-shadow: 
+      2px -2px 0px #ff00ff,
+      -2px 2px 0px #00ffff,
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  60% {
+    transform: translate(2px, 2px);
+    text-shadow: 
+      -2px 2px 0px #ff00ff,
+      2px -2px 0px #00ffff,
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  80% {
+    transform: translate(2px, -2px);
+    text-shadow: 
+      -4px -2px 0px #ff00ff,
+      4px 2px 0px #00ffff,
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  100% {
+    transform: translate(0);
+    text-shadow: 
+      2px 2px 0px #ff00ff,
+      -2px -2px 0px #00ffff,
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* Additional glitch color separation effect */
+.main-text.glitch-active,
+.ready-text-inner.glitch-active {
+  position: relative;
+}
+
+.main-text.glitch-active::before,
+.ready-text-inner.glitch-active::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 100%;
+  height: 100%;
+  color: #ff00ff;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  animation: glitch-split-1 0.3s infinite;
+}
+
+.main-text.glitch-active::after,
+.ready-text-inner.glitch-active::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 100%;
+  height: 100%;
+  color: #00ffff;
+  z-index: -1;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  animation: glitch-split-2 0.3s infinite;
+}
+
+@keyframes glitch-split-1 {
+  0%, 100% {
+    transform: translate(0);
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+  25% {
+    transform: translate(-2px, 1px);
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+  }
+  50% {
+    transform: translate(2px, -1px);
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+  }
+  75% {
+    transform: translate(-1px, 2px);
+    clip-path: polygon(0 0, 100% 0, 100% 48%, 0 48%);
+  }
+}
+
+@keyframes glitch-split-2 {
+  0%, 100% {
+    transform: translate(0);
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+  25% {
+    transform: translate(2px, -1px);
+    clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+  }
+  50% {
+    transform: translate(-2px, 1px);
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+  }
+  75% {
+    transform: translate(1px, -2px);
+    clip-path: polygon(0 52%, 100% 52%, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip: rect(31px, 9999px, 94px, 0);
+    transform: skew(0.5deg);
+  }
+  5% {
+    clip: rect(92px, 9999px, 9px, 0);
+    transform: skew(0.5deg);
+  }
+  10% {
+    clip: rect(54px, 9999px, 74px, 0);
+    transform: skew(0.5deg);
+  }
+  15% {
+    clip: rect(19px, 9999px, 54px, 0);
+    transform: skew(0.5deg);
+  }
+  20% {
+    clip: rect(85px, 9999px, 2px, 0);
+    transform: skew(0.5deg);
+  }
+  25% {
+    clip: rect(2px, 9999px, 22px, 0);
+    transform: skew(0.5deg);
+  }
+  30% {
+    clip: rect(78px, 9999px, 99px, 0);
+    transform: skew(0.5deg);
+  }
+  35% {
+    clip: rect(23px, 9999px, 15px, 0);
+    transform: skew(0.5deg);
+  }
+  40% {
+    clip: rect(1px, 9999px, 83px, 0);
+    transform: skew(0.5deg);
+  }
+  45% {
+    clip: rect(66px, 9999px, 2px, 0);
+    transform: skew(0.5deg);
+  }
+  50% {
+    clip: rect(34px, 9999px, 12px, 0);
+    transform: skew(0.5deg);
+  }
+  55% {
+    clip: rect(87px, 9999px, 9px, 0);
+    transform: skew(0.5deg);
+  }
+  60% {
+    clip: rect(3px, 9999px, 99px, 0);
+    transform: skew(0.5deg);
+  }
+  65% {
+    clip: rect(91px, 9999px, 58px, 0);
+    transform: skew(0.5deg);
+  }
+  70% {
+    clip: rect(14px, 9999px, 42px, 0);
+    transform: skew(0.5deg);
+  }
+  75% {
+    clip: rect(28px, 9999px, 87px, 0);
+    transform: skew(0.5deg);
+  }
+  80% {
+    clip: rect(65px, 9999px, 2px, 0);
+    transform: skew(0.5deg);
+  }
+  85% {
+    clip: rect(6px, 9999px, 23px, 0);
+    transform: skew(0.5deg);
+  }
+  90% {
+    clip: rect(95px, 9999px, 8px, 0);
+    transform: skew(0.5deg);
+  }
+  95% {
+    clip: rect(7px, 9999px, 57px, 0);
+    transform: skew(0.5deg);
+  }
+  100% {
+    clip: rect(45px, 9999px, 33px, 0);
+    transform: skew(0.5deg);
+  }
+}
+
+@keyframes glitch-anim2 {
+  0% {
+    clip: rect(65px, 9999px, 100px, 0);
+    transform: skew(0.5deg);
+  }
+  5% {
+    clip: rect(14px, 9999px, 33px, 0);
+    transform: skew(0.5deg);
+  }
+  10% {
+    clip: rect(78px, 9999px, 79px, 0);
+    transform: skew(0.5deg);
+  }
+  15% {
+    clip: rect(54px, 9999px, 34px, 0);
+    transform: skew(0.5deg);
+  }
+  20% {
+    clip: rect(2px, 9999px, 14px, 0);
+    transform: skew(0.5deg);
+  }
+  25% {
+    clip: rect(97px, 9999px, 8px, 0);
+    transform: skew(0.5deg);
+  }
+  30% {
+    clip: rect(11px, 9999px, 45px, 0);
+    transform: skew(0.5deg);
+  }
+  35% {
+    clip: rect(88px, 9999px, 2px, 0);
+    transform: skew(0.5deg);
+  }
+  40% {
+    clip: rect(23px, 9999px, 99px, 0);
+    transform: skew(0.5deg);
+  }
+  45% {
+    clip: rect(56px, 9999px, 23px, 0);
+    transform: skew(0.5deg);
+  }
+  50% {
+    clip: rect(3px, 9999px, 78px, 0);
+    transform: skew(0.5deg);
+  }
+  55% {
+    clip: rect(99px, 9999px, 45px, 0);
+    transform: skew(0.5deg);
+  }
+  60% {
+    clip: rect(34px, 9999px, 12px, 0);
+    transform: skew(0.5deg);
+  }
+  65% {
+    clip: rect(67px, 9999px, 89px, 0);
+    transform: skew(0.5deg);
+  }
+  70% {
+    clip: rect(12px, 9999px, 56px, 0);
+    transform: skew(0.5deg);
+  }
+  75% {
+    clip: rect(45px, 9999px, 23px, 0);
+    transform: skew(0.5deg);
+  }
+  80% {
+    clip: rect(89px, 9999px, 67px, 0);
+    transform: skew(0.5deg);
+  }
+  85% {
+    clip: rect(23px, 9999px, 12px, 0);
+    transform: skew(0.5deg);
+  }
+  90% {
+    clip: rect(78px, 9999px, 34px, 0);
+    transform: skew(0.5deg);
+  }
+  95% {
+    clip: rect(56px, 9999px, 89px, 0);
+    transform: skew(0.5deg);
+  }
+  100% {
+    clip: rect(12px, 9999px, 45px, 0);
+    transform: skew(0.5deg);
+  }
+}
+
+/* Scanline effect overlay */
+.square-2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.5;
+}
+
+/* Glitch horizontal scanlines effect */
+.square-2.glitching::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(90deg, transparent 0%, #ff00ff 20%, transparent 40%, #00ffff 60%, transparent 80%),
+    linear-gradient(90deg, transparent 10%, #00ff96 30%, transparent 50%, #ffff00 70%, transparent 90%);
+  background-size: 100% 3px, 100% 2px;
+  background-position: 0 20%, 0 60%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 5;
+  animation: glitch-scanlines 0.3s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes glitch-scanlines {
+  0% {
+    background-position: 0 10%, 0 50%;
+    opacity: 0.8;
+  }
+  25% {
+    background-position: 0 30%, 0 70%;
+    opacity: 1;
+  }
+  50% {
+    background-position: 0 50%, 0 20%;
+    opacity: 0.6;
+  }
+  75% {
+    background-position: 0 70%, 0 90%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 0 10%, 0 50%;
+    opacity: 0.8;
+  }
+}
+
+/* Individual glitch scanlines */
+.glitch-scanline {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #ff00ff 10%,
+    #00ffff 30%,
+    #00ff96 50%,
+    #ffff00 70%,
+    #ff0000 90%,
+    transparent 100%
+  );
+  z-index: 6;
+  animation: scanline-flicker 0.2s ease-out forwards;
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+}
+
+@keyframes scanline-flicker {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}

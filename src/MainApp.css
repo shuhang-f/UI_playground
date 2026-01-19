@@ -1,0 +1,41 @@
+.main-app {
+  position: relative;
+}
+
+.view-toggle {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.toggle-btn {
+  padding: 6px 12px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  text-align: left;
+}
+
+.toggle-btn:hover {
+  background-color: rgba(0, 0, 0, 0.95);
+  border-color: #666;
+  transform: translateY(-2px);
+}
+
+.toggle-btn.active {
+  background-color: #ffd141;
+  color: #000;
+  border-color: #ffd141;
+  font-weight: 600;
+}
