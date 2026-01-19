@@ -9,6 +9,10 @@ function App() {
   const [isLoading, setIsLoading] = useState(false)
   const [showBlurredUI, setShowBlurredUI] = useState(false)
   const [swapText, setSwapText] = useState('')
+  const [initiateSwapText, setInitiateSwapText] = useState('')
+  const [showButton, setShowButton] = useState(false)
+  const [showTerminal, setShowTerminal] = useState(false)
+  const [fadeOutText, setFadeOutText] = useState(false)
 
   const messages = [
     '> LOADING: {Hive}',
@@ -20,6 +24,8 @@ function App() {
   const handleButtonClick = () => {
     if (isLoading) return
     
+    setShowButton(false)
+    setShowTerminal(true)
     setIsLoading(true)
     setLines([])
     
@@ -41,6 +47,14 @@ function App() {
     setActiveTab(tab)
     setShowBlurredUI(false)
     setSwapText('')
+    // Reset original tab state
+    if (tab === 'original') {
+      setInitiateSwapText('')
+      setShowButton(false)
+      setShowTerminal(false)
+      setLines([])
+      setFadeOutText(false)
+    }
   }
 
   useEffect(() => {
@@ -55,6 +69,31 @@ function App() {
       })
     }
   }, [showBlurredUI])
+
+  // Typing animation for "Initiate swap" in original tab
+  useEffect(() => {
+    if (activeTab === 'original' && !showButton && !showTerminal && !fadeOutText) {
+      const targetText = '{Initiate Swap}'
+      setInitiateSwapText('')
+      setFadeOutText(false)
+      
+      targetText.split('').forEach((char, index) => {
+        setTimeout(() => {
+          setInitiateSwapText(prev => prev + char)
+          // After typing is complete, fade out text then show button
+          if (index === targetText.length - 1) {
+            setTimeout(() => {
+              setFadeOutText(true)
+              setTimeout(() => {
+                setShowButton(true)
+                setInitiateSwapText('')
+              }, 500) // Wait for fade-out animation
+            }, 500) // Brief pause after typing
+          }
+        }, (index + 1) * 80)
+      })
+    }
+  }, [activeTab, showButton, showTerminal, fadeOutText])
 
   return (
     <div className="app">
@@ -87,30 +126,36 @@ function App() {
 
       {activeTab === 'original' && (
         <>
-          <div className="terminal-lines">
-            {lines.map((line, idx) => (
-              <div
-                key={idx}
-                className={`terminal-line ${line.index === 1 || line.index === 3 ? 'green' : ''}`}
-              >
-                {line.text}
-              </div>
-            ))}
-          </div>
+          {showTerminal && (
+            <div className="terminal-lines">
+              {lines.map((line, idx) => (
+                <div
+                  key={idx}
+                  className={`terminal-line ${line.index === 1 || line.index === 3 ? 'green' : ''}`}
+                >
+                  {line.text}
+                </div>
+              ))}
+            </div>
+          )}
 
-          <div className="center-container">
-            <button className="hive-button" onClick={handleButtonClick}>
-              <img 
-                src="/Logo-noname-nobackground.png" 
-                alt="Hive Logo" 
-                className="hive-icon"
-              />
-            </button>
-          </div>
+          {showButton && (
+            <div className={`center-container ${showButton ? 'fade-in' : 'fade-out'}`}>
+              <button className="hive-button" onClick={handleButtonClick}>
+                <img 
+                  src="/Logo-noname-nobackground.png" 
+                  alt="Hive Logo" 
+                  className="hive-icon"
+                />
+              </button>
+            </div>
+          )}
 
-          <div className="bottom-prompt">
-            {'{ INITIATE SWAP }'}
-          </div>
+          {(!showButton || fadeOutText) && !showTerminal && initiateSwapText && (
+            <div className={`initiate-swap-text ${fadeOutText ? 'fade-out' : ''}`}>
+              {initiateSwapText}
+            </div>
+          )}
         </>
       )}
 

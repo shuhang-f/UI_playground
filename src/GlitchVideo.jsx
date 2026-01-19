@@ -76,7 +76,12 @@ function GlitchVideo() {
     <div className="glitch-video-container">
       {/* Square 1 - Outer Frame */}
       <div className="square-1">
-        <div className="ready-text-outer">ARE YOU READY</div>
+        <div 
+          className="ready-text-outer"
+          data-text="ARE YOU READY"
+        >
+          ARE YOU READY
+        </div>
       </div>
 
       {/* Square 2 - Inner Frame */}

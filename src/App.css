@@ -52,6 +52,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .hive-button {
@@ -89,6 +93,90 @@
   font-family: 'Roboto Mono', monospace;
   text-shadow: 0 0 10px #ffd141, 0 0 20px #ffd141;
   letter-spacing: 2px;
+}
+
+.initiate-swap-text {
+  color: #ffd141;
+  font-size: 24px;
+  font-family: 'Roboto Mono', monospace;
+  text-shadow: 0 0 10px #ffd141, 0 0 20px #ffd141;
+  letter-spacing: 2px;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.initiate-swap-text.fade-in {
+  animation: fadeInText 0.5s ease-in;
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.initiate-swap-text.fade-out {
+  animation: fadeOutText 0.5s ease-out forwards;
+}
+
+@keyframes fadeOutText {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
+.center-container.fade-in {
+  animation: fadeInButton 0.5s ease-in;
+}
+
+.center-container.fade-out {
+  animation: fadeOutButton 0.5s ease-out forwards;
+}
+
+@keyframes fadeInButton {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes fadeOutButton {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 }
 
 .tabs {
